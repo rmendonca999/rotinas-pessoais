@@ -348,7 +348,7 @@ São magnitudes conservadoras e redondas. Não foram calibradas no backtest.
    - DV01_contrato = DV01(CTD)/CF(CTD), usando o CTD identificado com dados até t−1.
    - Variante exploratória: DV01 ajustado pela opção de entrega.
 5. **Rebalanceamento:** mensal (último dia útil) e em cada rolagem. Fora disso, não se ajusta a quantidade.
-6. **Frações de contrato:** a pesquisa usa contratos fracionários. A robustez usa contratos inteiros para NAV de US$ 50 mi, 250 mi e 1 bi.
+6. **Frações de contrato:** a pesquisa usa contratos fracionários. A robustez usa contratos inteiros para NAV de US$ 100 mi.
 7. **Validação cruzada:**
    - (i) série reconstruída vs. CME Continuous (Front/Active);
    - (ii) vs. contínuos de provedores;
@@ -416,7 +416,7 @@ Os ticks seguem a especificação vigente na data (registrada em `configs/contra
 
 ### 8.5 Capacidade
 
-Para NAVs de US$ 100 mi, 500 mi e 2 bi, com DV01 alvo equivalente a 100% do NAV no 10Y, sinalizar:
+Para NAV de referência de US$ 100 mi (definido pelo gestor em 2026-12-20), com DV01 alvo equivalente a 100% do NAV no 10Y, sinalizar:
 - posição > 2% do OI do contrato; ou
 - volume rolado > 5% do volume médio das duas pernas na janela de execução.
 
@@ -713,7 +713,7 @@ Todos na Camada B (sintéticos GSW, renovação mensal, custos base, benchmark p
 
 ### 14.5 Critérios de decisão econômica (para a recomendação do universo)
 
-1. Um segmento entra no universo inicial se: H1 tiver evidência ≥ moderada para ele **ou** para segmento adjacente; ele for implementável via futuro líquido (OI e volume acima do limite de capacidade para NAV de US$ 500 mi); e o custo anual de implementação for < 10% do E[XR] estimado em N-D.
+1. Um segmento entra no universo inicial se: H1 tiver evidência ≥ moderada para ele **ou** para segmento adjacente; ele for implementável via futuro líquido (OI e volume acima do limite de capacidade para o NAV de referência de US$ 100 mi); e o custo anual de implementação for < 10% do E[XR] estimado em N-D.
 2. **Entre segmentos:** só se recomenda preferência por um segmento se a diferença for **material e com evidência ≥ moderada**. Caso contrário, o resultado é declarado **inconclusivo**. O default pré-registrado é então: exposição de risco igual entre os contratos mais líquidos que cubram o intermediário e o longo (candidatos ZF, ZN e ZB/UB), sujeita à análise de carteira em estudo posterior.
 3. **Complexidade:** uma solução mais complexa (rolagem sofisticada, mais contratos, dimensionamento dinâmico) só é recomendada se a vantagem sobre a simples for material **e** robusta (§14.4).
 
@@ -817,5 +817,5 @@ Cada conclusão recebe a classificação forte, moderada, fraca ou inconclusiva 
 2. **Regra de rolagem primária A2** (5 du antes do FPD, via calendar spread): confirmar.
 3. **Dados de futuros:** você tem Bloomberg? Prefere Databento (pago, desde 2010)? DataMine? Sem nenhum deles, a Camada C, H7 e H8 ficam **não executáveis**.
 4. **Camada A:** tem acesso a WRDS/CRSP, ao módulo DMS ou a alguma licença CFI/Ibbotson/SBBI? Sem eles, o estudo secular por maturidade fica limitado (ver `data_inventory.md` §2).
-5. **Tamanhos de NAV** para capacidade (proposta: US$ 100 mi, 500 mi e 2 bi).
+5. ~~Tamanhos de NAV~~ **Decidido (2026-12-20): NAV de referência único de US$ 100 mi.**
 6. **Repositório:** os arquivos estão no repositório desta sessão (`rotinas-pessoais`), no caminho pedido. Se “Fundo Novo” for outro repositório, preciso que ele seja disponibilizado para eu replicar a estrutura lá.

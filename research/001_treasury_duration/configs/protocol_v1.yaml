@@ -45,7 +45,7 @@ layer_c:
   ctd_information_lag_days: 1
   rebalance: [month_end, roll]
   fractional_contracts: true
-  integer_contract_nav_usd: [50.0e6, 250.0e6, 1.0e9]
+  integer_contract_nav_usd: [100.0e6]   # gestor, 2026-12-20
   roll:
     anchor: first_position_day       # reformulação justificada (protocolo §8.2)
     mandatory_exit_bd_before_fpd: 2
@@ -68,7 +68,7 @@ layer_c:
     - {from: 2010-01, outright_half_spread: 0.5, calendar_spread: 0.25, fees_usd: 2.5}
   cost_stress_multipliers: [2, 3]
   capacity:
-    nav_usd: [100.0e6, 500.0e6, 2.0e9]
+    nav_usd: [100.0e6]                    # gestor, 2026-12-20
     max_pct_open_interest: 2.0
     max_pct_window_volume: 5.0
     sqrt_impact_coef_half_spreads: 1.0
