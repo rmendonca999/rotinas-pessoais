@@ -163,3 +163,7 @@ Peço uma estimativa de custo com o endpoint de custo da API *antes* de qualquer
 |---|---|---|---|---|
 | BLS CPI-U NSA (CUUR0000SA0), API pública v1 sem chave | Regimes de inflação (§12.2) | 1947-01→2026-11; out/2025 não publicado (shutdown) | `td/download_extra.py`, manifesto | Domínio público |
 | NBER Business Cycle Dating Committee | Meses de recessão | Picos/vales 1960→2020 | nber.org e FRED bloqueados (403); datas codificadas em `td/diversification.py` e conferidas na Wikipedia. **Verificar na fonte primária** | Uso livre com citação |
+
+### Orçamento Databento (2026-12-20, só cotação; nada comprado)
+
+`metadata.get_cost`: dataset GLBX.MDP3; símbolos-pai ZT, ZF, ZN, TN, ZB e UB (`.FUT`); período 2010-06-06→2026-12-01. Valores em `data/databento_quote_2026-12-20.csv`. O núcleo (definition + statistics + ohlcv-1d) custa ≈ US$ 1,85. Bid-ask por minuto (bbo-1m) custa ≈ US$ 91 para o período inteiro. Os preços são da API na data da consulta.

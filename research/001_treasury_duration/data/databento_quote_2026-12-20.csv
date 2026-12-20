@@ -1,0 +1,11 @@
+schema,cost_usd,billable_bytes,uso_previsto
+definition,0.53,337074920,especificações dos contratos e datas de vencimento (essencial)
+statistics,0.49,523611040,settlement oficial e open interest (essencial)
+ohlcv-1d,0.83,4692968,OHLC e volume diários (essencial)
+ohlcv-1h,10.35,58513112,opcional
+ohlcv-1m,118.86,1823211992,não necessário
+bbo-1m,91.28,5444890720,bid-ask por minuto: custo real da rolagem (opcional; pode ser restrito às janelas de rolagem)
+bbo-1s,1732.88,103370206000,não necessário
+tbbo,2834.72,108705488640,não necessário
+trades,1700.83,65223293184,não necessário
+mbp-1,3432.70,2047687374000,não necessário
