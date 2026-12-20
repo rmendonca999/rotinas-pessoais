@@ -18,6 +18,18 @@ Regras:
 4. **Âncora da rolagem: First Position Day** em vez do First Notice Day. O processo de entrega da CBOT atribui notificações aos comprados a partir do dia seguinte ao FPD.
 5. **H7 classificada como exploratória**, com mecanismo explícito (posicionamento TFF × desvio do spread calendário em relação ao carry).
 
+## Emendas de aprovação — 2026-12-20, ANTES de qualquer resultado (não são exploratórias)
+
+| # | Emenda | Seções afetadas |
+|---|---|---|
+| E1 | O gestor aceita de antemão o default de risco igual entre os futuros líquidos intermediários e longos (ZF, ZN, ZB/UB) caso os vencimentos não se diferenciem. Consequência: o esforço vai para existência do prêmio, diversificação e implementação, e não para uma disputa fina entre vencimentos. Os testes P4–P6 são mantidos (baratos), mas não decidem a alocação sozinhos | §14.5(2) |
+| E2 | Critério de entrada no universo deixa de ser “prêmio provado (evidência ≥ moderada)” e passa a ser “prêmio esperado plausivelmente ≥ 0 (H1 não refutada) **e** valor de diversificação” | §14.5(1) |
+| E3 | Sem compra de dados para a Camada A (CRSP, DMS, CFI/SBBI). Usar fontes gratuitas e os números publicados de CFI como validação | §5.1, `data_inventory.md` §2 |
+| E4 | Futuros: Databento (desde 2010) apenas para implementação (rolagem, custos, aderência ao cash), **não** para estimar prêmio. Orçamento autorizado; compra não autorizada. H8 adiada até haver Bloomberg | §§3 (H8), 5, 7 |
+| E5 | H7 (prêmio de timing de rolagem) removida do escopo. Regra de rolagem primária A2 confirmada | §3 (H7), §8 |
+
+Outras decisões: NAV de referência único de US$ 100 mi.
+
 ## Aprovação
 
-- [ ] Protocolo aprovado pelo gestor em: ____ (data), commit: ____
+- [x] Protocolo aprovado pelo gestor em 2026-12-20, com as emendas E1–E5. Commit: ver o commit “Research 001: protocolo v1.0 aprovado” no histórico do branch.

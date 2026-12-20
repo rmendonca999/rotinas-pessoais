@@ -6,9 +6,9 @@
 | Projeto | Fundo Novo |
 | Estudo | Research 001 — Prêmio de risco de duration em Treasuries nominais dos EUA |
 | Documento | `research_protocol.md` |
-| **Versão** | **1.0-draft** |
+| **Versão** | **1.0 (aprovada)** |
 | **Data** | **2026-12-20** |
-| **Status** | **AGUARDANDO APROVAÇÃO DO GESTOR. Nenhum backtest foi executado.** |
+| **Status** | **APROVADO pelo gestor em 2026-12-20, com as emendas E1–E5 (`protocol_amendments.md`), todas feitas antes de qualquer resultado. A partir daqui, o protocolo está congelado.** |
 | Parâmetros congelados | `configs/protocol_v1.yaml` (espelha este documento; em caso de conflito, prevalece este documento) |
 | Documentos associados | `literature_review.md`, `data_inventory.md`, `protocol_amendments.md` |
 | Registro | Commit Git do branch de pesquisa. O hash do commit que contiver a versão aprovada (1.0) será anotado em `protocol_amendments.md` |
@@ -225,7 +225,7 @@ No pós-1982, a média de S é positiva e responde por ≥ 1/3 do E[XR] para mat
 
 **(g) Invalida.** Nenhuma relação entre o desvio do spread e o posicionamento TFF, ou um efeito economicamente menor que meio tick.
 
-**Classificação.** **Exploratório.** Sem dados de CTD, repo e calendar spread (Camada C), H7 é declarada **não testável** neste estudo.
+**Classificação.** **REMOVIDA DO ESCOPO (emenda E5, 2026-12-20).** Fica registrada apenas como ideia para eventual estudo de overlay.
 
 ### H8 — NOVA: implementação por futuros vs. cash
 
@@ -239,7 +239,7 @@ No pós-1982, a média de S é positiva e responde por ≥ 1/3 do E[XR] para mat
 
 **(h) Confusão.** Descasamento de maturidade entre o CTD e o título sintético GSW. A comparação usa um **título sintético com o mesmo cupom e vencimento do CTD**, precificado pela GSW, e reporta o resíduo de modelo.
 
-**Dados.** Exige CTD, preços dos títulos da cesta e repo (Camada C). Sem eles, H8 é **inconclusiva por falta de dados**.
+**Dados.** Exige CTD, preços dos títulos da cesta e repo (Camada C). Sem eles, H8 é **inconclusiva por falta de dados**. **Emenda E4:** H8 fica adiada até haver acesso a Bloomberg.
 
 ---
 
@@ -268,7 +268,7 @@ No pós-1982, a média de S é positiva e responde por ≥ 1/3 do E[XR] para mat
 
 | Camada | Primária | Robustez / validação |
 |---|---|---|
-| A (1926→) | CRSP ou CFI **se licenciado**; senão: Ken French RF + Damodaran 10Y + JST (anual, desde 1870) | DMS (se licenciado); estatísticas publicadas de CFI (validação de ordem de grandeza) |
+| A (1926→) | **Emenda E3: sem compra de dados.** Ken French RF + Damodaran 10Y + JST (anual, desde 1870) | Estatísticas publicadas de CFI (validação de ordem de grandeza) |
 | B (1961→) | Curva GSW (parâmetros Svensson, diária) → títulos sintéticos | H.15 CMT; Swinkels (2019) 10Y; CRSP Fixed-Term (se licenciado); ACM e KW (só ex ante) |
 | C (contratos) | Contratos individuais (Bloomberg, Databento ou DataMine) | CME Continuous Price Series; contínuos de provedores; exposição cash equivalente por DV01 (Camada B) |
 
@@ -713,8 +713,8 @@ Todos na Camada B (sintéticos GSW, renovação mensal, custos base, benchmark p
 
 ### 14.5 Critérios de decisão econômica (para a recomendação do universo)
 
-1. Um segmento entra no universo inicial se: H1 tiver evidência ≥ moderada para ele **ou** para segmento adjacente; ele for implementável via futuro líquido (OI e volume acima do limite de capacidade para o NAV de referência de US$ 100 mi); e o custo anual de implementação for < 10% do E[XR] estimado em N-D.
-2. **Entre segmentos:** só se recomenda preferência por um segmento se a diferença for **material e com evidência ≥ moderada**. Caso contrário, o resultado é declarado **inconclusivo**. O default pré-registrado é então: exposição de risco igual entre os contratos mais líquidos que cubram o intermediário e o longo (candidatos ZF, ZN e ZB/UB), sujeita à análise de carteira em estudo posterior.
+1. **(Emenda E2)** Um segmento entra no universo inicial se: (a) o prêmio esperado for plausivelmente ≥ 0, isto é, H1 **não** for refutada (E[XR] realizado não significativamente negativo no período completo **e** H1b com carry + rolldown médio ≥ 0); **e** (b) houver valor de diversificação (correlação com ações ≤ 0 no período completo, ou retorno positivo nos episódios de crise de crescimento da §12.1). Além disso: ele for implementável via futuro líquido (OI e volume acima do limite de capacidade para o NAV de referência de US$ 100 mi); e o custo anual de implementação for < 10% do E[XR] estimado em N-D.
+2. **Entre segmentos:** só se recomenda preferência por um segmento se a diferença for **material e com evidência ≥ moderada**. Caso contrário, o resultado é declarado **inconclusivo**. O default pré-registrado, **aceito antecipadamente pelo gestor (Emenda E1)**, é então: exposição de risco igual entre os contratos mais líquidos que cubram o intermediário e o longo (candidatos ZF, ZN e ZB/UB), sujeita à análise de carteira em estudo posterior.
 3. **Complexidade:** uma solução mais complexa (rolagem sofisticada, mais contratos, dimensionamento dinâmico) só é recomendada se a vantagem sobre a simples for material **e** robusta (§14.4).
 
 ---
@@ -811,7 +811,11 @@ Cada conclusão recebe a classificação forte, moderada, fraca ou inconclusiva 
 
 ---
 
-## 20. Decisões que dependem de você (necessárias para aprovar)
+## 20. Decisões do gestor (2026-12-20)
+
+Aprovado com as emendas E1–E5. Databento autorizada **apenas para orçamento** (nenhuma compra). NAV de referência: US$ 100 mi. Bloomberg: possivelmente no futuro.
+
+### Texto original desta seção (histórico)
 
 1. **Aprovação do protocolo**, com ou sem alterações.
 2. **Regra de rolagem primária A2** (5 du antes do FPD, via calendar spread): confirmar.

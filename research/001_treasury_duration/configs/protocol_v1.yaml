@@ -1,12 +1,12 @@
 # Research 001 — parâmetros pré-registrados
 # Espelha research_protocol.md v1.0-draft (2026-12-20). Em caso de conflito, prevalece o .md.
-# STATUS: AGUARDANDO APROVAÇÃO. Após aprovação, este arquivo fica congelado;
+# STATUS: APROVADO em 2026-12-20 (emendas E1–E5). Após aprovação, este arquivo fica congelado;
 # mudanças só via protocol_amendments.md (classificadas como exploratórias).
 
 protocol:
-  version: "1.0-draft"
+  version: "1.0"
   date: "2026-12-20"
-  status: "awaiting_approval"
+  status: "approved_2026-12-20_with_amendments_E1-E5"
 
 returns:
   base_frequency: monthly
@@ -152,3 +152,11 @@ regimes:
   inflation_level_cpi_yoy: {high_gt: 0.05, low_lt: 0.02}
   policy_effr_6m_change_bp: {tight_gt: 50, easy_lt: -50}
   surprises_source: philadelphia_fed_spf_median_vs_first_release
+
+amendments:
+  E1_default_equal_risk_if_inconclusive: [ZF, ZN, ZB_or_UB]
+  E2_inclusion: premium_not_refuted_and_diversification
+  E3_layer_a_paid_data: false
+  E4_futures_role: implementation_only
+  E4_h8: deferred_until_bloomberg
+  E5_h7: removed
