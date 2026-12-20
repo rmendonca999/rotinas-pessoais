@@ -1,0 +1,13 @@
+test,kind,variant,n,xr_ann,t,p_one
+P1,gross,base,785,0.01394,2.04103,0.02062
+P1,gross,excl_1pct_tails,769,0.01364,2.17581,0.01478
+P1,gross,winsor_1pct,785,0.01371,2.05717,0.01983
+P1,net,base,785,0.00078,0.10677,0.45749
+P1,net,excl_1pct_tails,769,0.00049,0.07239,0.47114
+P1,net,winsor_1pct,785,0.00060,0.08466,0.46627
+P2,gross,base,663,0.02299,2.01018,0.02221
+P2,gross,excl_1pct_tails,649,0.02152,2.04817,0.02027
+P2,gross,winsor_1pct,663,0.02186,1.96100,0.02494
+P2,net,base,663,0.00670,0.55508,0.28942
+P2,net,excl_1pct_tails,649,0.00517,0.46326,0.32159
+P2,net,winsor_1pct,663,0.00572,0.48625,0.31340

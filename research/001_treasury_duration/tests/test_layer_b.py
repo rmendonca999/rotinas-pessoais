@@ -150,3 +150,19 @@ def test_daily_xr_compounds_to_monthly_xr():
     np.testing.assert_allclose(cum_cash.values, cash.loc["2015-01":"2019-12"].values, atol=1e-10)
     assert abs(d["10"].std() * np.sqrt(252) / (xr_m.std() * np.sqrt(12)) - 1) < 0.25
     assert tot.notna().all()
+
+
+def test_nd_scale_no_lookahead():
+    """A-TZ: alterar retornos diários depois de T não muda a escala N-D aplicada até o mês T+1."""
+    from td.run_primary import nd_scale
+    rng = np.random.default_rng(0)
+    idx = pd.bdate_range("2000-01-03", "2008-12-31")
+    d = pd.DataFrame({"5": rng.normal(0, 0.003, len(idx))}, index=idx)
+    me = d.groupby(d.index.to_period("M")).apply(lambda x: x.index.max()).values
+    me = pd.DatetimeIndex(me)
+    T = pd.Timestamp("2006-06-30")
+    d2 = d.copy(); d2.loc[d2.index > T] *= 5
+    a, b = nd_scale(d, me), nd_scale(d2, me)
+    keep = a.index[a.index <= T + pd.offsets.MonthEnd(1)]
+    pd.testing.assert_frame_equal(a.loc[keep], b.loc[keep])
+    assert not a.loc[a.index > T + pd.offsets.MonthEnd(1)].equals(b.loc[b.index > T + pd.offsets.MonthEnd(1)])

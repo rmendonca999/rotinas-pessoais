@@ -1,6 +1,6 @@
 # Fundo Novo — Research 001: US Treasury Duration Risk Premium
 
-**Status (2026-12-20): Fase 0 concluída. Protocolo v1.0-draft AGUARDANDO APROVAÇÃO. Nenhum backtest foi executado.**
+**Status (2026-12-20):** protocolo v1.0 aprovado (emendas E1–E5). Camada B (sintéticos GSW 1961–2026) executada: testes primários, robustez de renovação, diversificação (E2) e auditoria de vieses. Camada C (futuros) aguardando dados. **Comece pela [síntese para revisão independente](reports/synthesis_for_independent_review.md).**
 
 ## Objetivo
 
@@ -13,14 +13,15 @@ O fundo de destino é multimercado, de filosofia All Weather e com alocação po
 
 **Não** é objetivo encontrar o melhor backtest.
 
-## Documentos desta fase
+## Documentos
 
 | Arquivo | Conteúdo |
 |---|---|
 | [`research_protocol.md`](research_protocol.md) | Protocolo pré-registrado: hipóteses H1–H8, testes primários, regras de rolagem, normalizações, divisão cronológica e critérios de decisão |
 | [`literature_review.md`](literature_review.md) | Revisão da literatura, com referências verificadas (DOI conferido via Crossref) |
 | [`data_inventory.md`](data_inventory.md) | Diagnóstico de disponibilidade de dados por camada e especificação de exportação Bloomberg/Databento |
-| [`protocol_amendments.md`](protocol_amendments.md) | Registro de alterações do protocolo (vazio até a aprovação) |
+| [`protocol_amendments.md`](protocol_amendments.md) | Emendas, correções de implementação (X1–X6) e decisões do gestor |
+| [`reports/synthesis_for_independent_review.md`](reports/synthesis_for_independent_review.md) | Síntese autossuficiente: metodologia, pré-registro vs. interpretações posteriores, resultados, vieses, limitações |
 | [`configs/protocol_v1.yaml`](configs/protocol_v1.yaml) | Parâmetros pré-registrados, separados do código |
 
 ## Estrutura

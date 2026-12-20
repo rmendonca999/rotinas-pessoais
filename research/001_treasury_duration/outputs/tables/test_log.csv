@@ -1,0 +1,73 @@
+id,hypothesis,class,description,result,run_date,commits
+P1,H1a,primary,"P1 oficial (líquido, renovação mensal)",p=0.457; p_holm=0.655; reject=False,2026-12-20,00afd9a/459e3ad/HEAD
+P2,H1a,primary,"P2 oficial (líquido, renovação mensal)",p=0.289; p_holm=0.655; reject=False,2026-12-20,00afd9a/459e3ad/HEAD
+P3,H1b,primary,"P3 oficial (líquido, renovação mensal)",p=6.85e-13; p_holm=6.16e-12; reject=True,2026-12-20,00afd9a/459e3ad/HEAD
+P4,H2,primary,"P4 oficial (líquido, renovação mensal)",p=0.0424; p_holm=0.212; reject=False,2026-12-20,00afd9a/459e3ad/HEAD
+P5,H3,primary,"P5 oficial (líquido, renovação mensal)",p=0.022; p_holm=0.132; reject=False,2026-12-20,00afd9a/459e3ad/HEAD
+P6,H3,primary,"P6 oficial (líquido, renovação mensal)",p=0.0107; p_holm=0.0856; reject=False,2026-12-20,00afd9a/459e3ad/HEAD
+P7,H4,primary,"P7 oficial (líquido, renovação mensal)",p=0.218; p_holm=0.655; reject=False,2026-12-20,00afd9a/459e3ad/HEAD
+P8,H5,primary,"P8 oficial (líquido, renovação mensal)",p=0.103; p_holm=0.412; reject=False,2026-12-20,00afd9a/459e3ad/HEAD
+P9,H5,primary,"P9 oficial (líquido, renovação mensal)",p=0.0153; p_holm=0.107; reject=False,2026-12-20,00afd9a/459e3ad/HEAD
+P1-gross,,robustness,bruto (sem custos),p=0.0206; p_holm=0.124,2026-12-20,00afd9a/459e3ad/HEAD
+P2-gross,,robustness,bruto (sem custos),p=0.0222; p_holm=0.124,2026-12-20,00afd9a/459e3ad/HEAD
+P3-gross,,robustness,bruto (sem custos),p=6.85e-13; p_holm=6.16e-12,2026-12-20,00afd9a/459e3ad/HEAD
+P4-gross,,robustness,bruto (sem custos),p=0.0415; p_holm=0.124,2026-12-20,00afd9a/459e3ad/HEAD
+P5-gross,,robustness,bruto (sem custos),p=0.0254; p_holm=0.124,2026-12-20,00afd9a/459e3ad/HEAD
+P6-gross,,robustness,bruto (sem custos),p=0.015; p_holm=0.12,2026-12-20,00afd9a/459e3ad/HEAD
+P7-gross,,robustness,bruto (sem custos),p=0.227; p_holm=0.227,2026-12-20,00afd9a/459e3ad/HEAD
+P8-gross,,robustness,bruto (sem custos),p=0.103; p_holm=0.206,2026-12-20,00afd9a/459e3ad/HEAD
+P9-gross,,robustness,bruto (sem custos),p=0.0153; p_holm=0.12,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-2Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-2Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-2Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-2Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-2Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-2Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-2Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-2Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-5Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-5Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-5Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-5Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-5Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-5Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-5Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-5Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-10Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-10Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-10Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-10Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-10Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-10Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-10Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-10Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-20Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-20Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-20Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-20Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-20Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-20Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-20Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-20Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-30Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-M-30Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-30Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-Q-30Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-30Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-S-30Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-30Y-gross,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+B-REN-A-30Y-net,H1a,robustness,renovação (§6.2),robust_renewal.csv,2026-12-20,00afd9a/459e3ad/HEAD
+audit_similar_yield_windows,H1a/H3,robustness,audit_similar_yield_windows,audit_similar_yield_windows.csv,2026-12-20,00afd9a/459e3ad/HEAD
+audit_rolling_windows,H1a/H3,robustness,audit_rolling_windows,audit_rolling_windows.csv,2026-12-20,00afd9a/459e3ad/HEAD
+audit_subperiods,H1a/H3,robustness,audit_subperiods,audit_subperiods.csv,2026-12-20,00afd9a/459e3ad/HEAD
+audit_extremes,H1a/H3,robustness,audit_extremes,audit_extremes.csv,2026-12-20,00afd9a/459e3ad/HEAD
+audit_blocks,H1a/H3,robustness,audit_blocks,audit_blocks.csv,2026-12-20,00afd9a/459e3ad/HEAD
+audit_break,H1a/H5,exploratory,Andrews sup-Wald quebra na média,audit_break.csv,2026-12-20,00afd9a/459e3ad/HEAD
+excl_bull,H1a,exploratory,diagnóstico excluindo 1981-10→2020-07,audit_subperiods.csv,2026-12-20,00afd9a/459e3ad/HEAD
+div_corr_equity,E2/H4,robustness,div_corr_equity,div_corr_equity.csv,2026-12-20,00afd9a/459e3ad/HEAD
+div_corr_inflation,E2/H4,robustness,div_corr_inflation,div_corr_inflation.csv,2026-12-20,00afd9a/459e3ad/HEAD
+div_episodes,E2/H4,"robustness (rótulos G/I pós-protocolo, X5)",div_episodes,div_episodes.csv,2026-12-20,00afd9a/459e3ad/HEAD
+div_recessions,E2/H4,robustness,div_recessions,div_recessions.csv,2026-12-20,00afd9a/459e3ad/HEAD
+div_bad_equity,E2/H4,robustness,div_bad_equity,div_bad_equity.csv,2026-12-20,00afd9a/459e3ad/HEAD
+div_e2_verdict,E2/H4,robustness,div_e2_verdict,div_e2_verdict.csv,2026-12-20,00afd9a/459e3ad/HEAD
+validation_external,A-VAL,audit,"Damodaran, KF RF, CFI publicado",validation_external.csv,2026-12-20,00afd9a/459e3ad/HEAD
