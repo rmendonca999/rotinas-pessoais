@@ -1,0 +1,11 @@
+,value
+10Y annual: years,1972-2025 (n=54)
+10Y annual: corr,0.9850761099692836
+10Y annual: mean diff (synth - damodaran),0.008671190767459022
+10Y annual: mean abs diff,0.014439426240469353
+10Y annual: max abs diff,0.052096922006259705
+cash monthly vs KF RF: months,546
+cash monthly: corr,0.9871924151542385
+cash: mean diff ann (ladder3m - rf1m),0.002465133183220898
+cash annual vs Damodaran 3M: mean diff,0.001681995024696706
+cash annual vs Damodaran 3M: corr,0.9971427078329268

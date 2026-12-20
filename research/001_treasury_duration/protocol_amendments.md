@@ -33,3 +33,10 @@ Outras decisões: NAV de referência único de US$ 100 mi.
 ## Aprovação
 
 - [x] Protocolo aprovado pelo gestor em 2026-12-20, com as emendas E1–E5. Commit: ver o commit “Research 001: protocolo v1.0 aprovado” no histórico do branch.
+
+## Registro de execução (correções de código, sem mudança de protocolo)
+
+| # | Data | O quê | Efeito | Classificação |
+|---|---|---|---|---|
+| X1 | 2026-12-20 | Bug: na versão líquida, o custo de transação entrava em S (= XR líquido − C). Corrigido: S é sempre bruto (XR bruto − C); o custo é uma linha separada da atribuição | P8/P9 líquidos passam a ser iguais aos brutos. P9 líquido ia de p = 8,7e-9 (artefato) para p = 0,015; deixa de rejeitar após Holm | Correção de implementação; o protocolo não muda |
+| X2 | 2026-12-20 | Robustez B-REN-Q/S/A (§6.2, pré-registrada) executada para 2, 5, 10, 20 e 30Y, bruto e líquido | Ver `outputs/tables/robust_renewal.csv`. O custo da renovação mensal (§6.3 aplicado a cada mês) consome 1,3–1,7% a.a. no 5–30Y e domina o resultado líquido dos testes P1/P2 | Robustez pré-registrada (não exploratória) |
