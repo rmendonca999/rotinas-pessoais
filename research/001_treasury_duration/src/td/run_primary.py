@@ -25,8 +25,11 @@ def cash_cost(D, mult=1.0):
 def load(cost_mult=1.0):
     mo = pd.read_parquet(PROC / "layer_b_monthly.parquet")
     da = pd.read_parquet(PROC / "layer_b_daily_total.parquet")
-    cash = mo[("CASH", "ladder3m")]
+    pricing = mo.index                          # último dia com curva GSW no mês
     mo = mo.copy()
+    mo.index = pricing + pd.offsets.MonthEnd(0)   # rótulo = fim do mês civil (alinha com KF etc.)
+    mo.attrs["pricing_dates"] = pricing
+    cash = mo[("CASH", "ladder3m")]
     XR_gross = mo["R"].sub(cash, axis=0)[MATS]
     C = mo["RC"].sub(cash, axis=0)[MATS]
     S = XR_gross - C            # surpresa: sempre bruta; custos são linha separada (protocolo §13.1)
@@ -48,7 +51,8 @@ def daily_xr(da, cash):
             prev = t1; continue
         blk = da.loc[(da.index > prev) & (da.index <= t1)]
         if len(blk):
-            gaps = np.diff(np.r_[prev.value, blk.index.values.astype("int64")]) / 86400e9
+            ts = blk.index.to_series()
+            gaps = (ts - ts.shift(1).fillna(prev)).dt.total_seconds().values / 86400.0
             c = (1 + cash.loc[t1]) ** (gaps / (t1 - prev).days) - 1
             out.append(blk.sub(c, axis=0))
         prev = t1
@@ -81,7 +85,7 @@ def describe(xr, cash_r, total, D, C, S, block):
     cagr = (1 + total.loc[idx]).prod() ** (1 / yrs) - 1
     cagr_c = (1 + cash_r.loc[idx]).prod() ** (1 / yrs) - 1
     rel = (1 + total.loc[idx]) / (1 + cash_r.loc[idx]) - 1
-    ci, _ = stats.boot_ci(x.values, np.mean, block, reps=2000)
+    ci, _ = stats.boot_ci(x.values, np.mean, block, reps=REPS)
     t = stats.mean_test(x)
     neg = (rel < 0).astype(int)
     # maior período acumulado abaixo do caixa (meses até recuperar o pico da riqueza relativa)
@@ -158,11 +162,14 @@ def main(cost_mult=1.0, tag="net"):
     P["P6"] = stats.lw_boot(a["5"].values, a["20"].values, block, REPS); P["P6"]["p"] = P["P6"]["p_one"]
 
     # P7: N-D, piores 10% meses de ações
-    dxr = daily_xr(da, cash)
-    sc = nd_scale(dxr, cash.index)
+    cash_p = pd.Series(cash.values, index=mo.attrs["pricing_dates"])
+    dxr = daily_xr(da, cash_p)
+    sc = nd_scale(dxr, cash_p.index)
+    sc.index = sc.index + pd.offsets.MonthEnd(0)
     ff = load_ff_factors()
     scaled = (XR * sc[MATS]).loc["1985-11":]
     df7 = pd.concat([scaled["30"], scaled["5"], ff["MKT_RF"]], axis=1, keys=["s30", "s5", "mkt"], sort=True).dropna()
+    assert len(df7) == len(scaled["30"].dropna().loc[:ff.index.max()]), "desalinhamento de datas no P7"
     v = df7.values
 
     def p7(ix):

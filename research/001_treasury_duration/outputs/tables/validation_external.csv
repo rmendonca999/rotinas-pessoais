@@ -4,8 +4,14 @@
 10Y annual: mean diff (synth - damodaran),0.008671190767459022
 10Y annual: mean abs diff,0.014439426240469353
 10Y annual: max abs diff,0.052096922006259705
-cash monthly vs KF RF: months,546
-cash monthly: corr,0.9871924151542385
-cash: mean diff ann (ladder3m - rf1m),0.002465133183220898
+cash monthly vs KF RF: months,784
+cash monthly: corr,0.9878391227176597
+cash: mean diff ann (ladder3m - rf1m),0.002075734306527666
 cash annual vs Damodaran 3M: mean diff,0.001681995024696706
 cash annual vs Damodaran 3M: corr,0.9971427078329268
+CFI 1Y CAGR 1981-2025: synth / published / diff,0.0482 / 0.0484 / -0.0002
+CFI 2Y CAGR 1981-2025: synth / published / diff,0.0537 / 0.0534 / +0.0003
+CFI 3Y CAGR 1981-2025: synth / published / diff,0.0585 / 0.0587 / -0.0002
+CFI 5Y CAGR 1981-2025: synth / published / diff,0.0658 / 0.0660 / -0.0002
+CFI 7Y CAGR 1981-2025: synth / published / diff,0.0707 / 0.0692 / +0.0015
+CFI 10Y CAGR 1981-2025: synth / published / diff,0.0747 / 0.0756 / -0.0009

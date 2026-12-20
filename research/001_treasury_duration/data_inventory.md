@@ -155,3 +155,11 @@ Peço uma estimativa de custo com o endpoint de custo da API *antes* de qualquer
 - Dados brutos ficam em `data/raw/` (ignorado pelo Git). Fontes públicas são baixadas por script, com hash e data de download registrados em `data/manifest.csv`.
 - Dados licenciados (Bloomberg, CRSP, DMS, Databento, Kroll) **nunca** são publicados no GitHub. Tabelas derivadas só são publicadas se a licença permitir, e mesmo assim de forma agregada.
 - O livro *Exponential Wealth* é © CFA Institute Research Foundation. Seus números são **citados**, nunca redistribuídos como dataset.
+
+
+## Adendo (fase de diversificação, 2026-12-20)
+
+| Fonte | Uso | Cobertura | Acesso | Licença |
+|---|---|---|---|---|
+| BLS CPI-U NSA (CUUR0000SA0), API pública v1 sem chave | Regimes de inflação (§12.2) | 1947-01→2026-11; out/2025 não publicado (shutdown) | `td/download_extra.py`, manifesto | Domínio público |
+| NBER Business Cycle Dating Committee | Meses de recessão | Picos/vales 1960→2020 | nber.org e FRED bloqueados (403); datas codificadas em `td/diversification.py` e conferidas na Wikipedia. **Verificar na fonte primária** | Uso livre com citação |

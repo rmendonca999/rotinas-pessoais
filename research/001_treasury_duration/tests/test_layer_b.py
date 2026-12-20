@@ -133,3 +133,20 @@ def test_annual_renewal_receives_coupon(gsw):
     age = (me[12] - me[0]).days / 365.25
     direct = (curve.price(p12, c, t - age) + 100 * c / 2 * ((t > 0) & (t <= age)).sum()) / 100
     assert v == pytest.approx(direct, rel=1e-10)
+
+
+def test_daily_xr_compounds_to_monthly_xr():
+    """A-ND: XR diário (total − accrual do caixa) compõe ~ XR mensal; vol diária anualizada ~ vol mensal."""
+    from td.paths import PROC
+    if not (PROC / "layer_b_monthly.parquet").exists():
+        pytest.skip("rodar td.build_layer_b antes")
+    from td.run_primary import load, daily_xr
+    mo, da, cash, XR, C, S, D = load(0.0)
+    cp = pd.Series(cash.values, index=mo.attrs["pricing_dates"])
+    d = daily_xr(da.loc["2015-01-01":"2019-12-31"], cp.loc["2014-12-01":"2019-12-31"])
+    tot = (1 + da.loc[d.index, "10"]).groupby(d.index.to_period("M")).prod() - 1
+    cum_cash = (1 + (da.loc[d.index, "10"] - d["10"])).groupby(d.index.to_period("M")).prod() - 1
+    xr_m = XR["10"].loc["2015-01":"2019-12"]
+    np.testing.assert_allclose(cum_cash.values, cash.loc["2015-01":"2019-12"].values, atol=1e-10)
+    assert abs(d["10"].std() * np.sqrt(252) / (xr_m.std() * np.sqrt(12)) - 1) < 0.25
+    assert tot.notna().all()

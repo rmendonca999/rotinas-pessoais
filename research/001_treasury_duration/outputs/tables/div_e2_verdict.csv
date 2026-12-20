@@ -1,0 +1,9 @@
+mat,corr_full,corr_full_le_0,G_episodes_covered,G_episodes_positive,all_G_positive,E2b_pass
+1,0.1257,False,3,3,True,True
+2,0.1134,False,3,3,True,True
+3,0.1035,False,3,3,True,True
+5,0.1006,False,3,3,True,True
+7,0.1076,False,3,3,True,True
+10,0.0938,False,3,3,True,True
+20,0.0580,False,3,3,True,True
+30,-0.0384,True,3,3,True,True
