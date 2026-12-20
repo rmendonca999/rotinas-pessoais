@@ -1,0 +1,14 @@
+# Dados brutos e processados (licenças / tamanho) — versionar apenas manifestos
+research/*/data/raw/*
+research/*/data/processed/*
+!research/*/data/raw/.gitkeep
+!research/*/data/processed/.gitkeep
+# Credenciais e ambiente
+.env
+*.key
+*credentials*
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
