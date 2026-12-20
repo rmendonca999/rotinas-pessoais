@@ -166,3 +166,21 @@ def test_nd_scale_no_lookahead():
     keep = a.index[a.index <= T + pd.offsets.MonthEnd(1)]
     pd.testing.assert_frame_equal(a.loc[keep], b.loc[keep])
     assert not a.loc[a.index > T + pd.offsets.MonthEnd(1)].equals(b.loc[b.index > T + pd.offsets.MonthEnd(1)])
+
+
+def test_futures_roll_has_no_level_jump():
+    """A-ROLL: dois contratos com preços constantes em níveis diferentes (100 e 110) => retorno 0 em
+    todos os dias, inclusive na rolagem; e a rolagem acontece 5 dias úteis antes do FPD (A2)."""
+    from td.futures_series import build
+    bd = pd.bdate_range("2020-01-02", "2020-08-31")
+    cal = pd.DataFrame({"product": "ZN", "instrument_id": [1, 2], "raw_symbol": ["ZNH0", "ZNM0"],
+                        "expiration": pd.to_datetime(["2020-03-20", "2020-06-19"]),
+                        "FPD": pd.to_datetime(["2020-02-27", "2020-05-28"]),
+                        "FND": pd.to_datetime(["2020-02-28", "2020-05-29"])})
+    rows = [{"product": "ZN", "instrument_id": i, "date": d, "settle": px, "cvol_pub": 1.0, "oi_pub": 1.0}
+            for i, px in ((1, 100.0), (2, 110.0)) for d in bd]
+    df = pd.DataFrame(rows)
+    r, log, miss, risk = build("ZN", "A2", df, cal, bd)
+    assert np.allclose(r.values, 0.0)
+    assert miss == 0 and risk == 0
+    assert log.iloc[0].date == bd[bd.get_loc(pd.Timestamp("2020-02-27")) - 5]
