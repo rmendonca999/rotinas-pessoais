@@ -2,7 +2,11 @@
 ## Síntese autossuficiente para avaliação crítica independente
 
 **Data:** 2026-12-20 · **Branch:** `claude/cool-cray-58bsil` (repositório `rotinas-pessoais`, pasta `research/001_treasury_duration/`)
-**Status:** execução parcial. A Camada B (sintéticos de cash, 1961–2026) está concluída. A Camada C (futuros) não foi executada porque não há dados. Os stress tests da §12.4 e parte da grade de robustez estão pendentes (lista na §9).
+**Status:** execução parcial.
+- **Camada B** (sintéticos de cash, 1961–2026): concluída.
+- **Camada C** (futuros CME via Databento, 2010-06→2026-11): concluída para implementação (rolagem, custos, capacidade, H6).
+- **H8** (arrasto futuro × cash com CTD): adiada; só há uma comparação exploratória (§4.8).
+- **Pendentes:** stress tests da §12.4 e parte da grade de robustez (lista na §8).
 
 **Pedido ao revisor:** o objetivo **não** é confirmar a tese do gestor. É descobrir se ela é verdadeira. Este documento separa o que foi **registrado antes** de qualquer resultado (§3) do que foi **interpretado depois** (§7). Desconfie especialmente da §7. As perguntas que mais nos interessam estão na §10.
 
@@ -63,7 +67,7 @@ As **expectativas** registradas (item "f" de cada hipótese) refletem esse conhe
 - **Validação:** CFI/Ibbotson publicado e Damodaran.
 - **Modelos de term premium (só como modelo):** ACM e Kim-Wright.
 - **Inflação e ciclo:** CPI-U (BLS) e recessões NBER, adicionadas na fase de diversificação.
-- **Futuros (Camada C):** sem dados. Databento (2010→) foi autorizada só para orçamento; Bloomberg indisponível.
+- **Futuros (Camada C):** Databento GLBX.MDP3, contratos individuais ZT, ZF, ZN, TN (2016→), ZB e UB, de 2010-06 a 2026-11. Usamos settlement, open interest, volume, definições e bid-ask por minuto (bbo-1m) só nas janelas de rolagem. Custo de US$ 25, pago com crédito gratuito. **Licença proíbe redistribuição:** os dados brutos não estão no repositório; só os agregados estão. Não há preços de títulos cash nem repo (Bloomberg indisponível).
 
 ### 3.2 Construção das séries (§6.1)
 - **Par bond de maturidade constante, renovação mensal.** No fim do mês t, compra-se o título com cupom semestral que vale 100 na curva GSW de t. No fim de t+1, o mesmo título é reprecificado pela curva de t+1. É o mesmo conceito dos índices CFI.
@@ -252,7 +256,67 @@ O prêmio bruto **não** depende da frequência de renovação. Em futuros, a im
 | H3 | **Moderada** (p = 0,02 sem Holm; Δ ≈ 0,18, material) | Estável nos blocos do bootstrap | |
 | H4 | Condição de refutação **não** atingida: o longo não foi melhor; nos pontos, foi pior | — | Compatível com H4 |
 | H5 | **Moderada** (P9 p = 0,015; P8 p = 0,10; padrão de sinais esperado) | — | |
-| H6, H8 | **Não testadas** | — | Sem dados de futuros |
+| H6 | (i) diferenças entre regras de 0–9 bp/ano: algumas acima do limiar de 3 bp; (ii) **refutada em 4 de 5 contratos** (ranking persistente, Spearman 0,65–1,0); (iii) **confirmada**: A2 não é dominada por nenhuma regra em todos os blocos com mecanismo verificado | — | Ver §4.8 |
+| H8 | **Adiada** (exige CTD e preços cash) | Comparação exploratória: futuro abaixo do sintético em 16 de 17 pares | Magnitude depende do vencimento usado na comparação |
+
+### 4.8 Camada C — futuros (2010-06→2026-11)
+
+**Construção**
+- Contratos individuais, sem série *back-adjusted*.
+- Retorno diário = Δsettlement / settlement anterior do contrato em carteira. Na rolagem, o P&L do contrato antigo vai até o settlement e o do novo parte dele, sem salto de nível (teste A-ROLL).
+- FPD/FND calculados pela regra CBOT sobre o calendário efetivo de pregões. O Rulebook não foi conferido (site da CME bloqueado).
+- Blocos pré-registrados para a Camada C: dev 2010–15, val 2016–20, test 2021→. Foram abertos de uma vez, porque não havia escolha a fazer (a regra A2 já estava fixada).
+
+**Retorno dos futuros (A2, líquido de custos, excesso sobre o caixa, % a.a.)**
+
+| | ZT | ZF | ZN | TN | ZB | UB |
+|---|---|---|---|---|---|---|
+| total | −0,33 | +0,07 | +0,52 | −1,43 (2016→) | +1,11 | +0,60 |
+| 2010–15 | +0,58 | +2,35 | +3,71 | — | +5,62 | +7,16 |
+| 2016–20 | +0,44 | +1,56 | +2,60 | +3,11 | +5,18 | +6,49 |
+| 2021→ | −1,84 | −3,35 | −4,24 | −5,26 | −6,58 | −10,56 |
+| Sharpe total | −0,25 | 0,02 | 0,10 | −0,21 | 0,11 | 0,05 |
+
+- **Duration efetiva** (regressão semanal no yield GSW): ZT 1,9; ZF 4,1; ZN 6,2; TN 8,2; ZB 12,1; UB 16,0.
+- **Riscos operacionais:** zero eventos de risco de entrega em 7 regras × 6 contratos; nenhum settlement faltante.
+
+**Custos de rolagem observados (bid-ask por minuto, 14–19h UTC, no dia A2)**
+- Meio spread do calendar spread: 0,125 a 0,5 tick de outright, dependendo do contrato.
+- Custo por ano, incluindo taxas: **2,0–3,0 bp do nocional**. O pré-registrado era 1,6–3,7 bp.
+- Rolar pelas duas pernas separadas custa 0,3–2,3 bp a mais por rolagem. Confirma a execução via spread (regra D).
+
+**Capacidade (US$ 100 mi, DV01 equivalente a 100% do NAV no 10Y, por contrato)**
+- Mediana: 0,03–0,12% do OI e 0,2–1,4% do volume médio das duas pernas na janela.
+- 1 alerta em 368 rolagens: o TN em 2016, recém-lançado, chegou a 5,4% do volume.
+
+**Critério E2 de implementação** (custo anual < 10% do E[XR] em N-D)
+- Com o E[XR] de longo prazo da Camada B, o custo de rolagem em N-D fica entre 0,9 bp (UB) e 7,7 bp (ZT), ou seja, **0,6–4,9% do E[XR]**. **Passa.**
+
+**H6 (regras de rolagem)**
+- B1 e B2 (gatilhos de liquidez) **nunca dispararam** na janela FPD−15…FPD−3. O OI e o volume só migram 1–2 dias antes do FPD, então elas viram A3.
+- **Ordem sistemática: rolar mais cedo rendeu mais.**
+  - A3 ficou abaixo de A2 em 2,6–9,4 bp/ano por DV01 equivalente a 10Y. Significativo após Holm em ZF, ZN e UB.
+  - A1 ficou acima de A2 em ZF (3,5 / 7,4 / 5,8 bp nos três blocos) e em UB (2,0 / 2,9 / 3,3).
+- O ranking das regras persistiu entre blocos, contra o esperado em H6(ii).
+- A condição de invalidação H6(g) (≥ 3 bp em todos os blocos **e** mecanismo identificado) só tem a parte de magnitude atendida, e só no ZF. **A2 mantida**; o achado é exploratório (X9).
+- Mecanismos candidatos, não verificados: pressão do fluxo de rolagem concentrado perto do FPD; variação do valor da opção de entrega; trocas de CTD.
+
+**Futuro × sintético GSW de mesma duration (EXPLORATÓRIO; não substitui o H8)**
+- O XR mensal do futuro ficou abaixo do sintético escalado pela duration efetiva em **16 de 17** pares contrato–vencimento.
+- A magnitude é instável e depende do vencimento usado:
+
+  | Contrato | Faixa (bp/ano) |
+  |---|---|
+  | ZT | −16 a −39 |
+  | ZF | −3 a −46 |
+  | ZN | −29 a −52 |
+  | TN | −66 a −76 |
+  | ZB | −4 a −54 |
+  | UB | −170 a −190 |
+
+- O financiamento não explica: EFFR − escada de T-bills dá ≈ +3 bp/ano.
+- Explicações candidatas: futuro "caro" (basis trade, Barth & Kahn 2021); opção de entrega; descasamento entre o CTD e o ponto GSW; suavização da GSW.
+- **Se um arrasto de dezenas de bp se confirmar com CTD**, ele sozinho reprovaria o critério de custo da E2 em vários contratos. Em N-D, o ZN ficaria em ~30–50 bp contra um E[XR] de ~130 bp.
 
 ---
 
@@ -329,7 +393,7 @@ As correções não tiveram direção sistemática a favor da tese.
 ## 8. Limitações
 
 1. **Os sintéticos não são negociáveis.** A GSW suaviza a curva e exclui *on-the-runs*. Não há bid-ask histórico de cash. Os custos são hipóteses redondas.
-2. **Futuros não testados.** Basis, CTD, opção de entrega, arrasto futuros vs. cash (H8), rolagem (H6) e custos reais estão em aberto. A implementação prevista é 100% via futuros.
+2. **Futuros só desde 2010.** O período tem dois regimes (2010–2020 favorável; 2021→ desfavorável). A amostra é curta demais para estimar prêmio, e por isso (E4) os futuros servem só para avaliar a implementação. **H8 (arrasto com CTD) está em aberto** e é a maior incerteza para a implementação 100% via futuros.
 3. **Amostra curta para um prêmio de longo prazo**, com um único ciclo secular. O 30Y só tem 1985→.
 4. **Viés de sobrevivência do país.** Os EUA são o mercado de bonds que "deu certo" (Dimson–Marsh–Staunton). Não há comparação internacional.
 5. **Inferência:** HAC e bootstrap supõem estacionariedade, que a quebra em 1981 viola. Os blocos longos (60 meses) só mitigam parcialmente.
@@ -339,7 +403,7 @@ As correções não tiveram direção sistemática a favor da tese.
    - grade de robustez restante: benchmarks KF/EFFR/SOFR, B-DUR, B-ZERO, N-A/N-B/N-E, frequências de rebalanceamento, corte em 1981-10 como robustez formal;
    - stress tests da §12.4;
    - Camada A (JST);
-   - Camada C.
+   - H8 com CTD (Bloomberg ou cesta entregável + GSW, conforme o protocolo).
 
 ---
 
@@ -353,7 +417,9 @@ As correções não tiveram direção sistemática a favor da tese.
 | A tese foi refutada | **Não** | A condição de refutação de H1a não foi atingida; janelas com yield constante foram positivas |
 | Os Treasuries diversificam ações | **Depende do regime** | Sim em crises de crescimento (3/3); não em choques de inflação; correlação positiva desde 2022 |
 | O extremo longo merece sobrepeso | **Não há evidência** | P5, P6 e P7 apontam o contrário, sem significância |
-| Implementável a custo baixo via futuros | **Não avaliado** | Sem dados (E4) |
+| Implementável via futuros com custo de transação baixo e capacidade folgada | **Alta** | Rolagem de 2–3 bp/ano observada; < 2% do OI; 0 eventos de entrega |
+| O futuro entrega o mesmo XR que o cash de mesmo risco | **Dúvida relevante** | Exploratório: futuro abaixo em 16 de 17 pares, magnitude instável; H8 pendente |
+| A regra de rolagem pré-registrada (A2) é adequada | **Média-alta** | Não dominada; rolar tarde custa; rolar mais cedo (A1) pode render 3–7 bp em ZF/UB (exploratório) |
 
 **O que refutaria a tese daqui para frente (critérios para o futuro):**
 - arrasto de futuros vs. cash maior que o prêmio esperado líquido (H8);
@@ -370,7 +436,9 @@ As correções não tiveram direção sistemática a favor da tese.
 4. A classificação G/I dos episódios é defensável ou está contaminada? Que regra mecânica você usaria?
 5. Há algum vazamento de informação futura que não identificamos (por exemplo, na metodologia GSW, na escada de caixa ou na escala N-D)?
 6. A conclusão "hedge de crescimento, não de inflação" é robusta ou é efeito de uma amostra com poucos episódios (3 G e 4–5 I)?
-7. Dado tudo isso, uma alocação estrutural em Treasuries nominais num fundo *All Weather* se justifica pelo prêmio, pela diversificação ou por nenhum dos dois?
+7. O arrasto exploratório futuro × sintético (§4.8) é real, ou é artefato de comparar o CTD com um ponto da curva GSW? Que desenho você usaria para isolá-lo sem dados de repo e de CTD?
+8. O padrão "rolar mais cedo rende mais" (H6) é plausível como prêmio de pressão de fluxo, ou é ruído com poucas rolagens (65 por contrato)?
+9. Dado tudo isso, uma alocação estrutural em Treasuries nominais num fundo *All Weather* se justifica pelo prêmio, pela diversificação ou por nenhum dos dois?
 
 ---
 
@@ -386,6 +454,9 @@ python -m td.run_primary && python -m td.run_primary gross
 python -m td.robust_renewal
 python -m td.diversification && python -m td.chart_div
 python -m td.bias_audit
+# Camada C (exige uma API key própria da Databento; ~US$ 25 em dados; os dados não podem ser redistribuídos)
+python -m td.futures_data && python -m td.futures_bbo download
+python -m td.futures_series && python -m td.futures_analysis && python -m td.futures_costs
 cd .. && python -m pytest tests
 ```
 
@@ -395,4 +466,4 @@ cd .. && python -m pytest tests
 - `literature_review.md` (referências com DOI verificado);
 - `data_inventory.md`.
 
-**Tabelas** em `outputs/tables/`: `primary_tests_*`, `robust_renewal`, `div_*`, `audit_*`, `test_log`.
+**Tabelas** em `outputs/tables/`: `primary_tests_*`, `robust_renewal`, `div_*`, `audit_*`, `fut_*`, `h6_*`, `roll_*`, `test_log`. Só agregados; os dados brutos licenciados da Databento não estão no repositório.

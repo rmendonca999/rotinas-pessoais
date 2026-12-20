@@ -167,3 +167,14 @@ Peço uma estimativa de custo com o endpoint de custo da API *antes* de qualquer
 ### Orçamento Databento (2026-12-20, só cotação; nada comprado)
 
 `metadata.get_cost`: dataset GLBX.MDP3; símbolos-pai ZT, ZF, ZN, TN, ZB e UB (`.FUT`); período 2010-06-06→2026-12-01. Valores em `data/databento_quote_2026-12-20.csv`. O núcleo (definition + statistics + ohlcv-1d) custa ≈ US$ 1,85. Bid-ask por minuto (bbo-1m) custa ≈ US$ 91 para o período inteiro. Os preços são da API na data da consulta.
+
+### Dados Databento adquiridos (2026-12-20, com autorização do gestor; crédito gratuito da conta)
+
+| Arquivo (data/raw/databento/, fora do Git) | Schema | Custo |
+|---|---|---|
+| glbx_tsy_definition_2010-2026.csv.zst | definition | US$ 0,54 |
+| glbx_tsy_statistics_2010-2026.csv.zst | statistics (settlement, OI, volume compensado) | US$ 0,49 |
+| glbx_tsy_ohlcv-1d_2010-2026.csv.zst | ohlcv-1d | US$ 0,83 |
+| bbo1m_roll_windows/*.csv.zst (368) | bbo-1m, FPD−15…FPD−2, vincendo + seguinte + spread | US$ 22,83 |
+
+**Licença:** uso interno; **proibido redistribuir**. Só agregados vão para `outputs/`. SHA-256 em `data/manifest.csv`.

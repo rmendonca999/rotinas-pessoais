@@ -1,6 +1,6 @@
 # Fundo Novo — Research 001: US Treasury Duration Risk Premium
 
-**Status (2026-12-20):** protocolo v1.0 aprovado (emendas E1–E5). Camada B (sintéticos GSW 1961–2026) executada: testes primários, robustez de renovação, diversificação (E2) e auditoria de vieses. Camada C (futuros) aguardando dados. **Comece pela [síntese para revisão independente](reports/synthesis_for_independent_review.md).**
+**Status (2026-12-20):** protocolo v1.0 aprovado (emendas E1–E5). Camada B (sintéticos GSW 1961–2026) executada: testes primários, robustez de renovação, diversificação (E2) e auditoria de vieses. Camada C (futuros Databento 2010–2026) executada para implementação; H8 adiada. **Comece pela [síntese para revisão independente](reports/synthesis_for_independent_review.md).**
 
 ## Objetivo
 

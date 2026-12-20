@@ -71,3 +71,11 @@ div_recessions,E2/H4,robustness,div_recessions,div_recessions.csv,2026-12-20,00a
 div_bad_equity,E2/H4,robustness,div_bad_equity,div_bad_equity.csv,2026-12-20,00afd9a/459e3ad/HEAD
 div_e2_verdict,E2/H4,robustness,div_e2_verdict,div_e2_verdict.csv,2026-12-20,00afd9a/459e3ad/HEAD
 validation_external,A-VAL,audit,"Damodaran, KF RF, CFI publicado",validation_external.csv,2026-12-20,00afd9a/459e3ad/HEAD
+fut_summary,H1a (implementação),robustness,fut_summary,fut_summary.csv,2026-12-20,874c4d0/HEAD
+fut_duration,—,audit,fut_duration,fut_duration.csv,2026-12-20,874c4d0/HEAD
+fut_capacity,E2/§8.5,primary-criterion,fut_capacity,fut_capacity.csv,2026-12-20,874c4d0/HEAD
+h6_rules,H6,primary (família H6),h6_rules,h6_rules.csv,2026-12-20,874c4d0/HEAD
+h6_spearman,H6(ii),primary (família H6),h6_spearman,h6_spearman.csv,2026-12-20,874c4d0/HEAD
+roll_costs_observed,§8.4/§8.6,robustness,roll_costs_observed,roll_costs_observed.csv,2026-12-20,874c4d0/HEAD
+fut_vs_synthetic,H8 (proxy),exploratory,fut_vs_synthetic,fut_vs_synthetic.csv,2026-12-20,874c4d0/HEAD
+fut_vs_synthetic_tenor_sensitivity,H8 (proxy),exploratory,fut_vs_synthetic_tenor_sensitivity,fut_vs_synthetic_tenor_sensitivity.csv,2026-12-20,874c4d0/HEAD
